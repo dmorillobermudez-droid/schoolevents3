@@ -1,0 +1,10 @@
+# Perfil de pruebas: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+app:
+  scheduling:
+    cron: "0 * * * * *"           # cada minuto, para probar las tareas programadas
+spring:
+  jpa:
+    show-sql: true
+logging:
+  level:
+    es.safareyes.schoolevents: DEBUG

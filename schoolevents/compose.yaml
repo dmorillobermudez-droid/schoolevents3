@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: schoolevents-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-schoolevents}
+      POSTGRES_USER: ${DB_USER:-schoolevents}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el fichero .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-schoolevents} -d ${DB_NAME:-schoolevents}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
