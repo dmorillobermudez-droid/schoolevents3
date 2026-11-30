@@ -13,3 +13,128 @@ if (!evento.getCursos().isEmpty()
     throw new AccesoProhibidoException("Este evento no está abierto a tu curso");
 }
 
+Va en la clase --> En los service justo debajo de los imports
+    @Service --> Esta clase es un servicio creala y guardala asi los sabe Spring y puedes ponerle despues los controladores
+    @RequiredArgsConstructor --> Es de Lombok. Crea el constructor con todos los campos private final, y por ahí Spring mete los repositorios.
+    @Slf4j --> Es de Lombok. Te da una variable log para escribir en la consola: log.info("Evento creado").
+
+
+Va en el metodo --> En los services justo debajo de los private
+    @Transactional --> Basicamente se hace de una sola transaccion si falla se desace va en los metodos de crear,editar,borrar
+    @Transactional(readOnly = true) --> igual pero solo avisa de q lee es mas rapido y no guarda cambios por error van en listar,obterner,detalle
+    @PostConstruct -->Se ejecuta una vez, justo después de crear el servicio. En PublicacionService crea la carpeta uploads donde se guardan las fotos
+
+
+AuthService -->	Registro y login --> registrar() cifra la contraseña con BCrypt y da 409 si el email ya existe; login()
+comprueba la contraseña y devuelve el token JWT
+
+Va en el parametro o en el campo --> En los services, dentro del constructor
+    @Value --> Lee un valor del application.yml y lo mete en el codigo, asi no lo escribes a fuego
+               y lo puedes cambiar sin tocar el codigo ni volver a compilar
+               Ejemplo: @Value("${app.storage.dir:./uploads}") String directorio
+               app.storage.dir --> la propiedad que busca / :./uploads --> valor por defecto si no existe
+               OJO no confundir con @Valid --> @Valid valida el DTO y si falla da 400
+
+
+SERVICIOS --> Es donde estan las reglas de negocio (RN-01...RN-10)
+El controlador recibe la peticion y le pasa el trabajo al servicio, el servicio comprueba
+las reglas, usa los repositorios para guardar/leer y devuelve un DTO
+
+Cliente --> Controlador --> SERVICIO --> Repositorio --> Base de datos
+
+Todos los metodos siguen 4 pasos:
+    1. BUSCAR lo que necesito (si no existe --> 404)
+    2. COMPROBAR las reglas (si falla --> lanzo excepcion 403/409/422)
+    3. HACER el cambio y GUARDAR con el repositorio
+    4. DEVOLVER un DTO con el mapeador
+
+AuthService --> Registro y login --> registrar() cifra la contraseña con BCrypt y da 409 si el email ya existe; login()
+comprueba la contraseña y devuelve el token JWT
+
+EventoService -->  los eventos --> listar(), calendario(), detalle(), crear() siempre en BORRADOR,
+editar(), cambiarEstado(), finalizarEventosTerminados()
+    RN-01 --> el aforo no puede ser mayor que el del lugar (422) y no puede haber dos eventos a la vez en el mismo sitio (409)
+    RN-02 --> estados: BORRADOR --> PUBLICADO --> FINALIZADO, y desde BORRADOR o PUBLICADO se puede CANCELAR, otro paso da 422
+    RN-06 --> si cambias hora o lugar de un evento publicado se guarda en el historial y se avisa a los inscritos
+
+InscripcionService --> Apuntarse y desapuntarse --> inscribir(), borrarse(), agenda(), listarPorEvento(),
+pasarLista(), promoverListaEspera(), enviarRecordatorios()
+    RN-03 --> solo se apuntan alumnos de los cursos del evento (403)
+    RN-04 --> no te apuntas si esta cancelado, finalizado o fuera de plazo (422), solo una inscripcion por persona
+    RN-05 --> lista de espera, si esta lleno quedas en espera y cuando alguien se borra entra el primero
+    RN-07 --> recordatorios 24h antes y 1h antes solo a los que tienen plaza
+    RN-08 --> pasar lista solo el organizador de ese evento o un admin, y solo a los que tenian plaza
+
+NotificacionService --> Los avisos a los usuarios --> notificar() a una persona, notificarInscritos() a todos los del
+evento, listar(), marcarLeida()
+
+PublicacionService --> Resultados y fotos despues del evento --> crear() solo si el evento esta FINALIZADO,
+subir fotos (maximo 10, de 5 MB como mucho, solo jpg/png/webp), descargar(), borrarFoto()
+    RN-09 --> solo publican el organizador o los alumnos que fueron de verdad
+
+InformeService --> Estadisticas para la direccion --> participacion(desde, hasta)
+    RN-10 --> solo cuenta asistencia CONFIRMADA en eventos FINALIZADOS, agrupado por categoria, curso y mes
+
+CatalogoService --> Cursos y lugares --> crear, listar y borrar cursos y lugares, da 409 si estan en uso
+
+UsuarioService --> Gestion de usuarios (admin) --> listar(), obtener(), yo() que es tu perfil, crear(), borrar()
+
+
+EXCEPCIONES --> El servicio no devuelve errores, LANZA una excepcion y el GlobalExceptionHandler la recoge
+y la convierte en la respuesta con su codigo, asi el controlador no necesita try/catch
+
+Servicio: throw new ConflictoException("Ya existe")
+    --> GlobalExceptionHandler: @ExceptionHandler(ConflictoException.class)
+    --> Cliente recibe: 409 + JSON con el error
+
+Todas son extends RuntimeException, asi no hace falta poner throws en los metodos
+
+Las nuestras (las hemos creado nosotros):
+    RecursoNoEncontradoException --> 404 --> no existe lo que buscas, ejemplo evento con id 999
+    AccesoProhibidoException     --> 403 --> existe pero no tienes permiso, ejemplo RN-03 o editar un evento que no es tuyo
+    ConflictoException           --> 409 --> choca con algo que ya existe, ejemplo email repetido o dos eventos en el mismo sitio
+    ReglaNegocioException        --> 422 --> esta bien escrito pero no cumple la regla, ejemplo aforo mayor que el lugar
+    FicheroNoValidoException     --> 415 si no es imagen / 413 si pasa de 5 MB / 400 si esta vacio
+
+Las que lanza Spring y tambien recoge el handler:
+    MethodArgumentNotValidException       --> 400 --> falla un @Valid (un @NotBlank vacio...) y dice que campos estan mal
+    HttpMessageNotReadableException       --> 400 --> el JSON esta mal escrito
+    AuthenticationException               --> 401 --> credenciales incorrectas en el login
+    AccessDeniedException                 --> 403 --> falla un @PreAuthorize, ejemplo un alumno haciendo algo de ADMIN
+    HttpRequestMethodNotSupportedException --> 405 --> usas DELETE donde solo hay GET
+    DataIntegrityViolationException       --> 409 --> la base de datos rechaza algo, ejemplo un valor unico repetido
+    Exception                             --> 500 --> cualquier error que no esperabamos, se apunta en el log
+
+
+Va en la clase --> En el GlobalExceptionHandler justo debajo de los imports
+    @RestControllerAdvice --> La clase vigila TODOS los controladores, si alguno lanza una excepcion llega aqui
+
+Va en el metodo --> En el GlobalExceptionHandler, uno por cada excepcion
+    @ExceptionHandler(X.class) --> Dice que metodo atiende cada excepcion
+                                   ejemplo @ExceptionHandler(ConflictoException.class) devuelve 409
+
+
+ProblemDetail --> Todos los errores salen con el mismo formato (estandar RFC 9457)
+    {
+      "title": "Conflicto",
+      "status": 409,
+      "detail": "Ya existe una categoria con ese nombre",
+      "instance": "/api/v1/categorias",
+      "timestamp": "2026-11-30T10:15:00"
+    }
+
+
+CODIGOS (lo que mas preguntan):
+    400 --> lo has escrito mal (falta un campo, JSON roto)
+    401 --> no se quien eres (no hay token o no vale)
+    403 --> se quien eres pero no puedes
+    404 --> eso no existe
+    409 --> choca con algo que ya existe
+    422 --> esta bien escrito pero no cumple la regla
+
+
+Frase para el examen:
+Los servicios tienen las reglas de negocio y cuando una no se cumple lanzan una excepcion propia.
+El GlobalExceptionHandler con @RestControllerAdvice la captura con @ExceptionHandler y la convierte
+en un ProblemDetail con el codigo HTTP correcto. Asi todos los errores tienen el mismo formato
+y los controladores no necesitan try/catch.

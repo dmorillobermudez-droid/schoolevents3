@@ -21,15 +21,9 @@ public class CategoriaService {
 
     private final CategoriaRepository categoriaRepository;
     private final EventoRepository eventoRepository;
-    private final Mapeador mapeador;
+    private final Mapeador mapeador;}
 
 
 
-    private Optional<Categoria> buscar(Long id){
-        return categoriaRepository.findById(id);
-    };
-    @Transactional(readOnly = true)
-    public CategoriaResponseDTO findById(Long id) {
-        return mapeador.aCategoria(buscar(id));
-    }
-}
+
+

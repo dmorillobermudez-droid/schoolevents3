@@ -13,6 +13,8 @@ public interface Mapeador {
 
     CategoriaResponseDTO aCategoria(Optional<Categoria> categoria);
 
+    CategoriaResponseDTO aCategoria(Categoria categoria);
+
     RespuestasDTO.Lugar aLugar(Lugar lugar);
 
     RespuestasDTO.Curso aCursoDto(Curso curso);
