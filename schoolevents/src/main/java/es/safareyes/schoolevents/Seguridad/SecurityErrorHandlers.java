@@ -16,12 +16,12 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-/** 401 y 403 que ocurren en el filtro de seguridad, con el mismo formato ProblemDetail que el resto. */
+// 401 y 403 que ocurren en el filtro de seguridad, con el mismo formato ProblemDetail que el resto
 @Component
 @RequiredArgsConstructor
 public class SecurityErrorHandlers implements AuthenticationEntryPoint, AccessDeniedHandler {
 
-    private final ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper; //Sin ser tecnico esto es basicamente son mensajes pra los errores
 
     @Override
     public void commence(HttpServletRequest req, HttpServletResponse res, AuthenticationException ex) throws IOException {

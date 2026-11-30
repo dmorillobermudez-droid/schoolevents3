@@ -41,7 +41,7 @@ public class JwtService {
     }
 
     /** Devuelve la identidad si la firma es correcta y el token no ha caducado. */
-    public Optional<UsuarioPrincipal> validar(String token) {
+    public Optional<UsuarioPrincipal> validar(String token) {// devuelve la entiedad si es correcto y el token esta bien escrito o ha caducado
         try {
             Claims c = Jwts.parser().verifyWith(clave).build().parseSignedClaims(token).getPayload();
             Long id = ((Number) c.get("uid")).longValue();
@@ -53,5 +53,5 @@ public class JwtService {
 
     public long segundosDeValidez() {
         return minutos * 60;
-    }
+    } //aqui es el tiempo q tienes  esos permisos
 }

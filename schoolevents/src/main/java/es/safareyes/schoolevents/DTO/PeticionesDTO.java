@@ -1,5 +1,6 @@
 package es.safareyes.schoolevents.DTO;
 
+import es.safareyes.schoolevents.Modelos.Categoria;
 import es.safareyes.schoolevents.Modelos.Evento;
 import es.safareyes.schoolevents.Modelos.Inscripcion;
 import es.safareyes.schoolevents.Modelos.RolEnum;
@@ -14,7 +15,11 @@ public final class PeticionesDTO {
 
     public record PasarLista(@NotNull Inscripcion.Asistencia asistencia) {}
 
-    public record NuevaPublicacion(@NotBlank @Size(max = 2000) String texto) {}
+    public record NuevaCategoria(@NotBlank @Size(min = 1, max = 100) @NotNull Categoria categoria) {}
+
+    public record NuevaPublicacion(@NotBlank @Size(max = 100) String nombre,
+                                   @NotBlank @Size(max = 100) String icono,
+                                   @NotBlank @Pattern(regexp = "#[0-9A-Fa-f]{6}$" , message = "El color debe tener el formato #RRGGBB") String color ) {} //para estidar
 
     public record NuevoCurso(@NotBlank @Size(max = 100) String nombre) {}
 

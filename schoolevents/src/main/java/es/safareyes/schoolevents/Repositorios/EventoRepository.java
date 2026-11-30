@@ -36,6 +36,8 @@ public interface EventoRepository extends JpaRepository<Evento, Long>, JpaSpecif
 
     boolean existsByLugarId(Long lugarId);
 
+    boolean existsByCategoriaId(Long categoriaId);// lo mismo q en CategoriaRepository
+
     boolean existsByCursosId(Long cursoId);
 
     boolean existsByOrganizadorId(Long organizadorId);

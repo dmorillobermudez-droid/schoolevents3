@@ -16,7 +16,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <lombok.version>1.18.46</lombok.version>   <!-- 1.18.42 falla con JDK 27 (EndPosTable) -->
+        <lombok.version>1.18.46</lombok.version>   <!-- 1.18.42 falla con JDK 27 no cambiar el JDK-->
         <mapstruct.version>1.6.3</mapstruct.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <jjwt.version>0.12.6</jjwt.version>
@@ -35,7 +35,7 @@
         </dependency>
         <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version><optional>true</optional></dependency>
 
-        <!-- MapStruct, JWT y Swagger: se añaden a mano (no están en Initializr) -->
+        <!-- MapStruct JWT Swagger-->
         <dependency><groupId>org.mapstruct</groupId><artifactId>mapstruct</artifactId><version>${mapstruct.version}</version></dependency>
         <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-api</artifactId><version>${jjwt.version}</version></dependency>
         <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-impl</artifactId><version>${jjwt.version}</version><scope>runtime</scope></dependency>

@@ -5,12 +5,13 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import java.util.List;
+import java.util.Optional;
 
 /** MapStruct genera la implementación en tiempo de compilación: entidad -> DTO sin escribir getters a mano. */
 @Mapper(componentModel = "spring")
 public interface Mapeador {
 
-    CategoriaResponseDTO aCategoria(Categoria categoria);
+    CategoriaResponseDTO aCategoria(Optional<Categoria> categoria);
 
     RespuestasDTO.Lugar aLugar(Lugar lugar);
 

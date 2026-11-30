@@ -30,7 +30,7 @@ import java.util.Map;
 /** Único punto donde se generan los errores, todos con el formato ProblemDetail (RFC 9457). */
 @Slf4j
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class                                                                                                                                                                        GlobalExceptionHandler {
 
     @ExceptionHandler(RecursoNoEncontradoException.class)
     ResponseEntity<ProblemDetail> noEncontrado(RecursoNoEncontradoException ex, HttpServletRequest req) {
