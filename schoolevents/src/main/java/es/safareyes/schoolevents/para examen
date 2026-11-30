@@ -1,0 +1,15 @@
+RN-03 Solo se pueden apuntar los alumnos de ese curso de ese evento
+
+Es un solo if da un slo codigo error y tienen un ejemplo
+
+Si un evento tiene cursos asignados, solo se pueden inscribir alumnos
+de esos cursos. Si no eres de ese curso, la API responde 403 Forbidden.
+Si el evento no tiene cursos asignados, está abierto a todos. no es un error 422 por q
+no es q los datos esten mal si no que no tienes permiso
+
+if (!evento.getCursos().isEmpty()
+        && (usuario.getCurso() == null
+        || evento.getCursos().stream().noneMatch(c -> c.getId().equals(usuario.getCurso().getId())))) {
+    throw new AccesoProhibidoException("Este evento no está abierto a tu curso");
+}
+
