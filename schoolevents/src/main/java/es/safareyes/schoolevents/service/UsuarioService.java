@@ -15,7 +15,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,7 +33,6 @@ public class UsuarioService {
     private final CambioEventoRepository cambioEventoRepository;
     private final InscripcionRepository inscripcionRepository;
     private final InscripcionService inscripcionService;
-    private final PasswordEncoder passwordEncoder;
     private final Mapeador mapeador;
 
     @Transactional(readOnly = true)
@@ -75,7 +73,8 @@ public class UsuarioService {
         u.setApellidos(dto.apellidos().trim());
         u.setUsername(username);
         u.setEmail(email);
-        u.setPassword(passwordEncoder.encode(dto.password()));   // BCrypt, nunca en claro
+        // TODO SEGURIDAD (paso 2): guardar passwordEncoder.encode(...) en vez de la contraseña en claro
+        u.setPassword(dto.password());
         u.setRol(dto.rol());
         if (dto.cursoId() != null) {
             u.setCurso(cursoRepository.findById(dto.cursoId())

@@ -21,22 +21,22 @@ INSERT INTO lugares (id, nombre, aforo) VALUES
  (1,'Salón de actos',200),(2,'Gimnasio',150),(3,'Biblioteca',40),(4,'Patio',300),(5,'Laboratorio de ciencias',30)
 ON CONFLICT DO NOTHING;
 
--- Usuarios: 1 admin · 2-3 organizadores · 4-14 estudiantes (BCrypt generado con pgcrypto)
+-- Usuarios: 1 admin · 2-3 organizadores · 4-14 estudiantes (contraseñas EN CLARO. TODO SEGURIDAD paso 2: volver a crypt(...) con pgcrypto)
 INSERT INTO usuarios (id, nombre, apellidos, username, email, password, rol, curso_id) VALUES
- (1,'Dirección','Centro','admin','admin@schoolevents.es', crypt('Admin1234!', gen_salt('bf',10)),'ADMIN',NULL),
- (2,'Lucía','Fernández Ruiz','lucia','lucia@schoolevents.es', crypt('Organizador1234!', gen_salt('bf',10)),'ORGANIZADOR',NULL),
- (3,'Marcos','Soler Vidal','profe.marcos','marcos@schoolevents.es', crypt('Organizador1234!', gen_salt('bf',10)),'ORGANIZADOR',NULL),
- (4,'Ana','García López','ana.garcia','ana@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',6),
- (5,'Pablo','Martín Gil','pablo.martin','pablo@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',6),
- (6,'Sara','Navarro Díaz','sara.navarro','sara@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',6),
- (7,'Diego','Ortiz Prieto','diego.ortiz','diego@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',6),
- (8,'Marta','Romero Cano','marta.romero','marta@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',6),
- (9,'Hugo','Santos Mora','hugo.santos','hugo@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',5),
- (10,'Elena','Vega Ramos','elena.vega','elena@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',5),
- (11,'Iván','Castro Rey','ivan.castro','ivan@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',4),
- (12,'Noa','Delgado Pino','noa.delgado','noa@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',4),
- (13,'Leo','Iglesias Peña','leo.iglesias','leo@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',3),
- (14,'Carla','Molina Sanz','carla.molina','carla@alumnos.es', crypt('Estudiante1234!', gen_salt('bf',10)),'ESTUDIANTE',1)
+ (1,'Dirección','Centro','admin','admin@schoolevents.es', 'Admin1234!','ADMIN',NULL),
+ (2,'Lucía','Fernández Ruiz','lucia','lucia@schoolevents.es', 'Organizador1234!','ORGANIZADOR',NULL),
+ (3,'Marcos','Soler Vidal','profe.marcos','marcos@schoolevents.es', 'Organizador1234!','ORGANIZADOR',NULL),
+ (4,'Ana','García López','ana.garcia','ana@alumnos.es', 'Estudiante1234!','ESTUDIANTE',6),
+ (5,'Pablo','Martín Gil','pablo.martin','pablo@alumnos.es', 'Estudiante1234!','ESTUDIANTE',6),
+ (6,'Sara','Navarro Díaz','sara.navarro','sara@alumnos.es', 'Estudiante1234!','ESTUDIANTE',6),
+ (7,'Diego','Ortiz Prieto','diego.ortiz','diego@alumnos.es', 'Estudiante1234!','ESTUDIANTE',6),
+ (8,'Marta','Romero Cano','marta.romero','marta@alumnos.es', 'Estudiante1234!','ESTUDIANTE',6),
+ (9,'Hugo','Santos Mora','hugo.santos','hugo@alumnos.es', 'Estudiante1234!','ESTUDIANTE',5),
+ (10,'Elena','Vega Ramos','elena.vega','elena@alumnos.es', 'Estudiante1234!','ESTUDIANTE',5),
+ (11,'Iván','Castro Rey','ivan.castro','ivan@alumnos.es', 'Estudiante1234!','ESTUDIANTE',4),
+ (12,'Noa','Delgado Pino','noa.delgado','noa@alumnos.es', 'Estudiante1234!','ESTUDIANTE',4),
+ (13,'Leo','Iglesias Peña','leo.iglesias','leo@alumnos.es', 'Estudiante1234!','ESTUDIANTE',3),
+ (14,'Carla','Molina Sanz','carla.molina','carla@alumnos.es', 'Estudiante1234!','ESTUDIANTE',1)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO eventos (id, titulo, descripcion, requisitos, fecha_inicio, fecha_fin, fecha_limite_inscripcion, aforo, estado, categoria_id, lugar_id, organizador_id) VALUES

@@ -40,9 +40,7 @@ springdoc:
     path: /swagger-ui.html
 
 app:
-  jwt:
-    secret: ${JWT_SECRET}
-    expiration-minutes: 60
+  # TODO SEGURIDAD (paso 4): jwt.secret: ${JWT_SECRET} y jwt.expiration-minutes: 60
   storage:
     dir: ${STORAGE_DIR:./uploads}
   scheduling:
