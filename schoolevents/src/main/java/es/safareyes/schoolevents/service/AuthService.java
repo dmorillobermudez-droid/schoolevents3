@@ -9,6 +9,7 @@ import es.safareyes.schoolevents.Modelos.Usuario;
 import es.safareyes.schoolevents.Repositorios.CursoRepository;
 import es.safareyes.schoolevents.Repositorios.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AuthService {
 
+    //Como la clase tiene @RequiredArgsConstructor, Lombok crea un constructor con todos los campos final.
+    private final PasswordEncoder passwordEncoder;
     private final UsuarioRepository usuarioRepository;
     private final CursoRepository cursoRepository;
     private final Mapeador mapeador;
@@ -33,8 +36,8 @@ public class AuthService {
         u.setApellidos(dto.apellidos().trim());
         u.setUsername(dto.username().trim());
         u.setEmail(dto.email().trim().toLowerCase());
-        // TODO SEGURIDAD (paso 2): guardar passwordEncoder.encode(...) en vez de la contraseña en claro
-        u.setPassword(dto.password());
+
+        u.setPassword(passwordEncoder.encode(dto.password()));//En registrar, busca TODO SEGURIDAD
         u.setRol(RolEnum.ESTUDIANTE);
         u.setCurso(cursoRepository.findById(dto.cursoId())
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el curso " + dto.cursoId())));
@@ -46,8 +49,8 @@ public class AuthService {
         // Mismo mensaje si falla el email o la contraseña: no se revela cuál de los dos
         // TODO SEGURIDAD (paso 2): comparar con passwordEncoder.matches(...) en vez de equals
         Usuario u = usuarioRepository.findByEmail(dto.email().trim().toLowerCase())
-                .filter(x -> dto.password().equals(x.getPassword()))
-                .orElseThrow(CredencialesIncorrectasException::new);
+                .filter(x -> passwordEncoder.matches(dto.password(), x.getPassword()))
+                .orElseThrow(CredencialesIncorrectasException::new); //primero lo que escribe el usuario (en claro) y después el hash guardado.
         // TODO SEGURIDAD (paso 4): generar un JWT y devolver AuthResponseDTO(token, "Bearer", segundos, usuario).
         // Mientras tanto se devuelve el usuario: usa su "id" en la cabecera X-Usuario-Id.
         return mapeador.aUsuario(u);

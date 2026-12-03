@@ -13,6 +13,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.Clock;
 import java.time.ZoneId;
@@ -22,7 +24,8 @@ import java.time.ZoneId;
 @EnableSpringDataWebSupport(pageSerializationMode = EnableSpringDataWebSupport.PageSerializationMode.VIA_DTO)
 public class AppConfig {
 
-    /** Reloj inyectable: los servicios no llaman a LocalDateTime.now() directamente. */
+
+    //R
     @Bean
     public Clock clock() {
         return Clock.system(ZoneId.of("Europe/Madrid"));
@@ -32,6 +35,13 @@ public class AppConfig {
         // Swagger no debe pedir el UsuarioPrincipal como parámetro: lo rellena UsuarioActualResolver
         SpringDocUtils.getConfig().addAnnotationsToIgnore(UsuarioActual.class);
     }
+
+    //bean es un objeto en Spring lo crea una vez luego lo "presta" a quien lo pida en su constructor
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    } //hace q la contraseña se encripte
+
 
     // TODO SEGURIDAD (paso 8): volver a poner el esquema "bearerAuth" (botón «Authorize» para el JWT)
     @Bean
