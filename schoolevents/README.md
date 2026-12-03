@@ -3,7 +3,7 @@
 > ⚠️ **Rama `sin-seguridad`: la seguridad está quitada a propósito para estudiarla.** No hay Spring Security, JWT, BCrypt
 > ni control de roles: indicas quién eres con la cabecera `X-Usuario-Id` y las contraseñas se guardan en claro.
 > No lo despliegues así. Para volver a montarla paso a paso, sigue [`docs/guia-seguridad.md`](docs/guia-seguridad.md).
-> Lo que se describe más abajo sobre JWT y roles corresponde a la rama `main`.
+> Lo que se describe más abajo sobre JWT y roles corresponde a la rama `master`.
 
 API REST de eventos escolares (caso 3 del Proyecto Integrado de 2º DAM · Acceso a Datos): calendario, inscripciones con
 aforo y lista de espera, avisos de cambios, recordatorios, resultados y fotos.

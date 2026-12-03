@@ -10,10 +10,10 @@ Cada sitio de donde se quitó algo tiene un comentario `TODO SEGURIDAD (paso N)`
 grep -rn "TODO SEGURIDAD" .
 ```
 
-Si te atascas, la solución original está en la rama `main`, por ejemplo:
+Si te atascas, la solución original está en la rama `master`, por ejemplo:
 
 ```bash
-git show main:schoolevents/src/main/java/es/safareyes/schoolevents/Seguridad/SecurityConfig.java
+git show master:schoolevents/src/main/java/es/safareyes/schoolevents/Seguridad/SecurityConfig.java
 ```
 
 Intenta escribir cada paso **antes** de mirar la solución.
