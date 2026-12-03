@@ -7,10 +7,9 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.ServletRequestBindingException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -52,14 +51,11 @@ public class                                                                    
         return error(HttpStatus.FORBIDDEN, "Acceso denegado", ex.getMessage(), req);
     }
 
-    @ExceptionHandler(AccessDeniedException.class)
-    ResponseEntity<ProblemDetail> accesoDenegado(AccessDeniedException ex, HttpServletRequest req) {
-        return error(HttpStatus.FORBIDDEN, "Acceso denegado", "No tienes permisos para realizar esta operación", req);
-    }
+    // TODO SEGURIDAD (paso 7): manejar AccessDeniedException (403) y AuthenticationException (401) de Spring Security
 
-    @ExceptionHandler(AuthenticationException.class)
-    ResponseEntity<ProblemDetail> autenticacion(AuthenticationException ex, HttpServletRequest req) {
-        return error(HttpStatus.UNAUTHORIZED, "No autenticado", "Credenciales incorrectas", req);
+    @ExceptionHandler(CredencialesIncorrectasException.class)
+    ResponseEntity<ProblemDetail> credenciales(CredencialesIncorrectasException ex, HttpServletRequest req) {
+        return error(HttpStatus.UNAUTHORIZED, "No autenticado", ex.getMessage(), req);
     }
 
     @ExceptionHandler(FicheroNoValidoException.class)
@@ -105,7 +101,7 @@ public class                                                                    
 
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
             MissingServletRequestParameterException.class, MissingServletRequestPartException.class,
-            PropertyReferenceException.class})
+            PropertyReferenceException.class, ServletRequestBindingException.class})
     ResponseEntity<ProblemDetail> peticionIncorrecta(Exception ex, HttpServletRequest req) {
         return error(HttpStatus.BAD_REQUEST, "Petición no válida", detalleLegible(ex), req);
     }
@@ -170,6 +166,9 @@ public class                                                                    
         }
         if (ex instanceof PropertyReferenceException) {
             return "Criterio de ordenación no válido: " + ex.getMessage();
+        }
+        if (ex instanceof ServletRequestBindingException) {   // p. ej. falta la cabecera X-Usuario-Id
+            return ex.getMessage();
         }
         return "El cuerpo de la petición no es legible o tiene un formato incorrecto";
     }

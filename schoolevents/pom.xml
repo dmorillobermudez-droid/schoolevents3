@@ -19,7 +19,7 @@
         <lombok.version>1.18.46</lombok.version>   <!-- 1.18.42 falla con JDK 27 no cambiar el JDK-->
         <mapstruct.version>1.6.3</mapstruct.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
-        <jjwt.version>0.12.6</jjwt.version>
+        <!-- TODO SEGURIDAD (paso 4): <jjwt.version>0.12.6</jjwt.version> -->
         <springdoc.version>2.8.9</springdoc.version>
     </properties>
 
@@ -27,7 +27,7 @@
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-validation</artifactId></dependency>
-        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security</artifactId></dependency>
+        <!-- TODO SEGURIDAD (paso 1): spring-boot-starter-security -->
         <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId><artifactId>spring-boot-devtools</artifactId>
@@ -35,18 +35,15 @@
         </dependency>
         <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version><optional>true</optional></dependency>
 
-        <!-- MapStruct JWT Swagger-->
+        <!-- MapStruct Swagger (TODO SEGURIDAD paso 4: jjwt-api, jjwt-impl y jjwt-jackson) -->
         <dependency><groupId>org.mapstruct</groupId><artifactId>mapstruct</artifactId><version>${mapstruct.version}</version></dependency>
-        <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-api</artifactId><version>${jjwt.version}</version></dependency>
-        <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-impl</artifactId><version>${jjwt.version}</version><scope>runtime</scope></dependency>
-        <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-jackson</artifactId><version>${jjwt.version}</version><scope>runtime</scope></dependency>
         <dependency>
             <groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
 
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
-        <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-test</artifactId><scope>test</scope></dependency>
+        <!-- TODO SEGURIDAD (paso 1): spring-security-test (scope test) -->
     </dependencies>
 
     <build>

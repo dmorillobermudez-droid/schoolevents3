@@ -7,7 +7,6 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -31,7 +30,7 @@ public class CursoController {
         return catalogoService.curso(id);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<RespuestasDTO.Curso> crear(@Valid @RequestBody PeticionesDTO.NuevoCurso dto) {
         RespuestasDTO.Curso creado = catalogoService.crearCurso(dto);
@@ -39,7 +38,7 @@ public class CursoController {
         return ResponseEntity.created(location).body(creado);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void borrar(@PathVariable Long id) {

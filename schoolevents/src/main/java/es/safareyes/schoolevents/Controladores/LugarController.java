@@ -7,7 +7,6 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -22,13 +21,13 @@ public class LugarController {
 
     private final CatalogoService catalogoService;
 
-    @PreAuthorize("hasAnyRole('ORGANIZADOR','ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasAnyRole('ORGANIZADOR','ADMIN')")
     @GetMapping("/{id}")
     public RespuestasDTO.Lugar obtener(@PathVariable Long id) {
         return catalogoService.lugar(id);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<RespuestasDTO.Lugar> crear(@Valid @RequestBody PeticionesDTO.NuevoLugar dto) {
         RespuestasDTO.Lugar creado = catalogoService.crearLugar(dto);
@@ -36,7 +35,7 @@ public class LugarController {
         return ResponseEntity.created(location).body(creado);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void borrar(@PathVariable Long id) {

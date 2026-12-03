@@ -2,6 +2,7 @@ package es.safareyes.schoolevents.Controladores;
 
 import es.safareyes.schoolevents.DTO.PeticionesDTO;
 import es.safareyes.schoolevents.DTO.UsuarioResponseDTO;
+import es.safareyes.schoolevents.Provisional.UsuarioActual;
 import es.safareyes.schoolevents.Seguridad.UsuarioPrincipal;
 import es.safareyes.schoolevents.service.UsuarioService;
 import jakarta.validation.Valid;
@@ -12,8 +13,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -26,23 +25,23 @@ public class UsuarioController {
     private final UsuarioService usuarioService;
 
     @GetMapping("/me")
-    public UsuarioResponseDTO yo(@AuthenticationPrincipal UsuarioPrincipal usuario) {
+    public UsuarioResponseDTO yo(@UsuarioActual UsuarioPrincipal usuario) {
         return usuarioService.yo(usuario);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public Page<UsuarioResponseDTO> listar(@ParameterObject @PageableDefault(size = 10, sort = "id") Pageable pageable) {
         return usuarioService.listar(pageable);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
     public UsuarioResponseDTO obtener(@PathVariable Long id) {
         return usuarioService.obtener(id);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<UsuarioResponseDTO> crear(@Valid @RequestBody PeticionesDTO.NuevoUsuario dto) {
         UsuarioResponseDTO creado = usuarioService.crear(dto);
@@ -50,10 +49,10 @@ public class UsuarioController {
         return ResponseEntity.created(location).body(creado);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // TODO SEGURIDAD (paso 6): @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void borrar(@PathVariable Long id, @AuthenticationPrincipal UsuarioPrincipal usuario) {
+    public void borrar(@PathVariable Long id, @UsuarioActual UsuarioPrincipal usuario) {
         usuarioService.borrar(id, usuario);
     }
 }

@@ -3,6 +3,7 @@ package es.safareyes.schoolevents.service;
 
 import es.safareyes.schoolevents.DTO.CategoriaResponseDTO;
 import es.safareyes.schoolevents.DTO.Mapeador;
+import es.safareyes.schoolevents.Excepciones.RecursoNoEncontradoException;
 import es.safareyes.schoolevents.Modelos.Categoria;
 import es.safareyes.schoolevents.Repositorios.*;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +31,7 @@ public class CategoriaService {
     };
     @Transactional(readOnly = true)
     public CategoriaResponseDTO findById(Long id) {
-        return mapeador.aCategoria(buscar(id));
+        return mapeador.aCategoria(buscar(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe la categoría " + id)));
     }
 }
